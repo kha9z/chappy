@@ -19,3 +19,16 @@ export async function getUsers(): Promise<PublicUser[]> {
 
     return z.array(publicUserSchema).parse(data)
 }
+
+export async function deleteMyAccount(token: string): Promise<void> {
+    const response = await fetch(`${API_URL}/api/users/me`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+
+    if (!response.ok) {
+        throw new Error(`Could not delete account (HTTP ${response.status})`)
+    }
+}

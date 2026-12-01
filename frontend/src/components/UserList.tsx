@@ -1,16 +1,18 @@
-
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useAuthStore } from '../stores/authStore'
 import { getUsers } from '../services/userService'
 import type { PublicUser } from '../services/userService'
 import { getChannelMembers, joinChannel } from '../services/memberService'
+import "./UserList.css"
 
 export default function UserList() {
     const { id: channelId } = useParams<{ id: string }>()
     const token = useAuthStore(state => state.token)
+    const navigate = useNavigate()
 
     const [users, setUsers] = useState<PublicUser[]>([])
+    const [selectedUserId, setSelectedUserId] = useState<string | null>(null)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState('')
 
@@ -64,6 +66,14 @@ export default function UserList() {
         return () => { isActive = false }
     }, [channelId, token])
 
+    function openPrivateMessage(user: PublicUser) {
+        if (!token) {
+            return
+        }
+
+        navigate(`/channels/private/${user.id}`)
+    }
+
     const isGeneral = !channelId || channelId === 'general'
 
     return (
@@ -89,8 +99,29 @@ export default function UserList() {
                 {!isLoading && !error && (
                     <ul className="users-list">
                         {users.map(user => (
-                            <li key={user.id}>
-                                <span className="user-name">
+                            <li
+                                key={user.id}
+                                className={
+                                    selectedUserId === user.id
+                                        ? 'selected'
+                                        : ''
+                                }
+                            >
+                                <span
+                                    className="user-name"
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-pressed={selectedUserId === user.id}
+                                    onClick={() => setSelectedUserId(user.id)}
+                                    onDoubleClick={() => openPrivateMessage(user)}
+                                    onKeyDown={event => {
+                                        if (event.key === 'Enter' || event.key === ' ') {
+                                            event.preventDefault()
+                                            setSelectedUserId(user.id)
+                                            openPrivateMessage(user)
+                                        }
+                                    }}
+                                >
                                     {user.username}
                                 </span>
                             </li>

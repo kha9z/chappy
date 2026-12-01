@@ -1,10 +1,15 @@
-
 import { useEffect, useRef } from 'react'
-import type { Message } from '@chappy/shared'
 import './MessageList.css'
 
+export type MessageListItem = {
+    id: string
+    username: string
+    content: string
+    createdAt: string
+}
+
 type MessageListProps = {
-    messages: Message[]
+    messages: MessageListItem[]
 }
 
 export default function MessageList({ messages }: MessageListProps) {

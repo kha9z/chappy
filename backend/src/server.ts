@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import path from 'node:path'
@@ -7,6 +8,7 @@ import userRouter from './routes/userRouter.js'
 import memberRouter from './routes/memberRouter.js'
 import messageRouter from './routes/messageRouter.js'
 import aiRouter from './routes/aiRouter.js'
+import privateMessageRouter from './routes/privateMessageRouter.js'
 
 const app = express()
 const PORT = Number(process.env.PORT) || 6767
@@ -29,6 +31,7 @@ app.use('/api/users', userRouter)
 app.use('/api/channels', messageRouter)
 app.use('/api/channels', memberRouter)
 app.use('/api/ai', aiRouter)
+app.use('/api/private-messages', privateMessageRouter)
 
 app.use(express.static(frontendPath))
 
