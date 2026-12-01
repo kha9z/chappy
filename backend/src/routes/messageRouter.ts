@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { GetCommand, QueryCommand, PutCommand } from '@aws-sdk/lib-dynamodb'
+import { GetCommand, QueryCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
 import { db, tableName } from '../db/dynamodb.js'
 import { checkAuthMiddleware, authMiddleware } from '../middleware/authMiddleware.js'
 import { randomUUID } from 'node:crypto'
@@ -56,6 +56,7 @@ router.get('/:id/messages', checkAuthMiddleware, async (req, res) => {
     }
 })
 
+
 router.post('/:id/messages', authMiddleware, async (req, res) => {
     const { id } = req.params
 
@@ -106,6 +107,19 @@ router.post('/:id/messages', authMiddleware, async (req, res) => {
             Item: message,
             ConditionExpression: 'attribute_not_exists(PK)'
         }))
+
+        await db.send(new UpdateCommand({
+            TableName: tableName,
+            Key: {
+                PK: `CHANNEL#${id}`,
+                SK: 'META'
+            },
+            UpdateExpression: 'SET lastMessageAt = :createdAt',
+            ExpressionAttributeValues: {
+                ':createdAt': createdAt
+            }
+        }))
+
         res.status(201).json(message)
 
     } catch (error) {
@@ -119,6 +133,7 @@ router.post('/:id/messages', authMiddleware, async (req, res) => {
 
         console.error('Could not create message:', error)
         res.status(500).json({ error: 'Could not create message' })
-    }})
+    }
+})
 
-    export default router
+export default router

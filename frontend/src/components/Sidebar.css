@@ -1,0 +1,129 @@
+.chappy-sidebar {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 190px;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    background: #d6d6e2;
+    border-right: 2px solid #77778b;
+    color: #171727;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+}
+
+.sidebar-network {
+    padding: 9px 8px;
+    background: #4800c8;
+    color: #ffffff;
+    font-weight: bold;
+    border-bottom: 1px solid #280075;
+}
+
+.sidebar-group {
+    padding: 7px 5px 9px;
+    border-bottom: 1px solid #aaaabb;
+}
+
+.sidebar-group-title {
+    padding: 4px 5px;
+    margin-bottom: 5px;
+    background: #bcbccc;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #888899;
+    border-bottom: 1px solid #888899;
+    color: #333344;
+    font-weight: bold;
+}
+
+.sidebar-channel-row {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 1px 0;
+}
+
+.sidebar-channel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    padding: 5px 6px;
+    color: #252538;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.sidebar-channel span:last-child {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sidebar-channel:hover {
+    background: #c1b4e8;
+    color: #280075;
+}
+
+.sidebar-channel.active {
+    background: #280075;
+    color: #ffffff;
+}
+
+.sidebar-channel.sidebar-unread {
+    color: #a36b00;
+    font-weight: bold;
+}
+
+.sidebar-channel.active.sidebar-unread {
+    color: #ffffff;
+}
+
+.sidebar-delete-channel {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #555566;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.sidebar-delete-channel:hover {
+    background: #b00020;
+    border-color: #800018;
+    color: #ffffff;
+}
+
+.sidebar-delete-channel:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.sidebar-empty {
+    padding: 4px 6px;
+    color: #777788;
+    font-style: italic;
+}
+
+@media (max-width: 850px) {
+    .chappy-sidebar {
+        flex-basis: 155px;
+    }
+}
+
+@media (max-width: 650px) {
+    .chappy-sidebar {
+        flex-basis: 125px;
+        font-size: 11px;
+    }
+
+    .sidebar-channel {
+        padding: 5px 3px;
+        gap: 4px;
+    }
+}

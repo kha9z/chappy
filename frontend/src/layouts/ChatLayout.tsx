@@ -25,6 +25,11 @@ export default function ChatLayout() {
     const [deleteAccountError, setDeleteAccountError] = useState<string | null>(null)
     const clearAuth = useAuthStore(state => state.clearAuth)
 
+    function handleDisconnect() {
+        clearAuth()
+        navigate('/')
+    }
+
     function handleChannelCreated(channelId: string) {
         setShowCreateChannel(false)
         setRefreshKey(previous => previous + 1)
@@ -86,14 +91,9 @@ export default function ChatLayout() {
             </header>
 
             <nav className="chappy-toolbar">
-                <button type="button">Connect</button>
-                <button type="button">Disconnect</button>
-
-                <button
-                    type="button"
-                    onClick={() => navigate('/channels')}
-                >
-                    Channel List
+                <button type="button"
+                    onClick={handleDisconnect}
+                    disabled={!token}>Disconnect
                 </button>
 
                 <button
@@ -103,8 +103,6 @@ export default function ChatLayout() {
                 >
                     Create Channel
                 </button>
-
-                <button type="button">Messages</button>
 
                 <button
                     type="button"

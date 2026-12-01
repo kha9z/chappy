@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import "./Sidebar.css"
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import type { Channel } from '@chappy/shared'
 import { getChannels, deleteChannel } from '../services/channelService'
@@ -15,6 +16,10 @@ export default function Sidebar({ refreshKey }: SidebarProps) {
     const [error, setError] = useState('')
     const [isLoading, setIsLoading] = useState(true)
     const [deletingChannelId, setDeletingChannelId] = useState<string | null>(null)
+    const [closedConversationIds, setClosedConversationIds] = useState<Set<string>>(() => new Set())
+    const [unreadChannels, setUnreadChannels] = useState<Set<string>>(new Set())
+    const [unreadConversations, setUnreadConversations] = useState<Set<string>>(new Set())
+    const previousActivity = useRef<Map<string, string>>(new Map())
     const token = useAuthStore(state => state.token)
     const location = useLocation()
     const navigate = useNavigate()
@@ -23,13 +28,15 @@ export default function Sidebar({ refreshKey }: SidebarProps) {
         let isActive = true
 
         async function loadSidebar() {
-            setIsLoading(true)
-            setError('')
-
             try {
-                const channelData = await getChannels()
+                const [channelData, conversationData] = await Promise.all([
+                    getChannels(),
+                    token ? getPrivateConversations() : Promise.resolve([])
+                ])
 
                 if (!isActive) return
+
+                setError('')
 
                 setChannels(
                     [...channelData].sort((a, b) => {
@@ -39,15 +46,81 @@ export default function Sidebar({ refreshKey }: SidebarProps) {
                     })
                 )
 
-                if (token) {
-                    const conversationData = await getPrivateConversations()
+                setConversations(conversationData)
 
-                    if (isActive) {
-                        setConversations(conversationData)
+                const activeChannelId = location.pathname.match(
+                    /^\/channels\/([^/]+)$/
+                )?.[1]
+
+                const activePrivateUserId = location.pathname.match(
+                    /^\/channels\/private\/([^/]+)$/
+                )?.[1]
+
+                const newUnreadChannels = new Set<string>()
+                const newUnreadConversations = new Set<string>()
+
+                for (const channel of channelData) {
+                    const channelId = channel.PK.replace(/^CHANNEL#/, '')
+                    const activity = (channel as Channel & {
+                        lastMessageAt?: string
+                    }).lastMessageAt
+
+                    if (!activity) continue
+
+                    const key = `channel-${channelId}`
+                    const previous = previousActivity.current.get(key)
+
+                    if (
+                        previous &&
+                        previous !== activity &&
+                        channelId !== activeChannelId
+                    ) {
+                        newUnreadChannels.add(channelId)
                     }
-                } else {
-                    setConversations([])
+
+                    previousActivity.current.set(key, activity)
                 }
+
+                for (const conversation of conversationData) {
+                    const activity = conversation.lastMessageAt
+
+                    if (!activity) continue
+
+                    const userId = conversation.otherUserId
+                    const key = `private-${userId}`
+                    const previous = previousActivity.current.get(key)
+
+                    if (
+                        previous &&
+                        previous !== activity &&
+                        userId !== activePrivateUserId
+                    ) {
+                        newUnreadConversations.add(userId)
+                    }
+
+                    previousActivity.current.set(key, activity)
+                }
+
+                setUnreadChannels(current => {
+                    const updated = new Set([...current, ...newUnreadChannels])
+
+                    if (activeChannelId) {
+                        updated.delete(activeChannelId)
+                    }
+
+                    return updated
+                })
+
+                setUnreadConversations(current => {
+                    const updated = new Set([...current, ...newUnreadConversations])
+
+                    if (activePrivateUserId) {
+                        updated.delete(activePrivateUserId)
+                    }
+
+                    return updated
+                })
+
             } catch (error) {
                 if (isActive) {
                     console.error('Could not load sidebar:', error)
@@ -62,8 +135,13 @@ export default function Sidebar({ refreshKey }: SidebarProps) {
 
         void loadSidebar()
 
+        const interval = setInterval(() => {
+            void loadSidebar()
+        }, 3000)
+
         return () => {
             isActive = false
+            clearInterval(interval)
         }
     }, [refreshKey, token, location.pathname])
 
@@ -86,6 +164,12 @@ export default function Sidebar({ refreshKey }: SidebarProps) {
                 current.filter(item => item.PK !== channel.PK)
             )
 
+            setUnreadChannels(current => {
+                const updated = new Set(current)
+                updated.delete(channelId)
+                return updated
+            })
+
             if (location.pathname === `/channels/${channelId}`) {
                 navigate('/channels')
             }
@@ -97,6 +181,28 @@ export default function Sidebar({ refreshKey }: SidebarProps) {
             )
         } finally {
             setDeletingChannelId(null)
+        }
+    }
+
+    function handleCloseConversation(userId: string) {
+        setClosedConversationIds(current => {
+            const updated = new Set(current)
+            updated.add(userId)
+            return updated
+        })
+
+        setConversations(current =>
+            current.filter(conversation => conversation.otherUserId !== userId)
+        )
+
+        setUnreadConversations(current => {
+            const updated = new Set(current)
+            updated.delete(userId)
+            return updated
+        })
+
+        if (location.pathname === `/channels/private/${userId}`) {
+            navigate('/channels')
         }
     }
 
@@ -130,7 +236,13 @@ export default function Sidebar({ refreshKey }: SidebarProps) {
                                         {channel.isLocked ? '🔒' : '#'}
                                     </span>
 
-                                    <span>{channel.name}</span>
+                                    <span className={
+                                        unreadChannels.has(channelId)
+                                            ? 'sidebar-unread'
+                                            : ''
+                                    }>
+                                        {channel.name}
+                                    </span>
                                 </NavLink>
 
                                 {token && !isGeneral && (
@@ -156,27 +268,56 @@ export default function Sidebar({ refreshKey }: SidebarProps) {
                 </div>
 
                 <nav aria-label="Private messages">
-                    {conversations.map(conversation => (
-                        <NavLink
-                            key={conversation.otherUserId}
-                            to={`/channels/private/${conversation.otherUserId}`}
-                            className={({ isActive }) =>
-                                isActive
-                                    ? 'sidebar-channel active'
-                                    : 'sidebar-channel'
-                            }
-                        >
-                            <span aria-hidden="true">●</span>
-                            <span>{conversation.otherUsername}</span>
-                        </NavLink>
-                    ))}
+                    {conversations
+                        .filter(conversation =>
+                            !closedConversationIds.has(conversation.otherUserId)
+                        )
+                        .map(conversation => (
+                            <div
+                                key={conversation.otherUserId}
+                                className="sidebar-channel-row"
+                            >
+                                <NavLink
+                                    to={`/channels/private/${conversation.otherUserId}`}
+                                    className={({ isActive }) =>
+                                        isActive
+                                            ? 'sidebar-channel active'
+                                            : 'sidebar-channel'
+                                    }
+                                >
+                                    <span aria-hidden="true">●</span>
+
+                                    <span className={
+                                        unreadConversations.has(conversation.otherUserId)
+                                            ? 'sidebar-unread'
+                                            : ''
+                                    }>
+                                        {conversation.otherUsername}
+                                    </span>
+                                </NavLink>
+
+                                <button
+                                    type="button"
+                                    className="sidebar-delete-channel"
+                                    onClick={() =>
+                                        handleCloseConversation(conversation.otherUserId)
+                                    }
+                                    title={`Close conversation with ${conversation.otherUsername}`}
+                                    aria-label={`Close conversation with ${conversation.otherUsername}`}
+                                >
+                                    ×
+                                </button>
+                            </div>
+                        ))}
                 </nav>
 
-                {token && !isLoading && conversations.length === 0 && (
-                    <p className="sidebar-empty">
-                        No private messages
-                    </p>
-                )}
+                {token && !isLoading && conversations.filter(
+                    conversation => !closedConversationIds.has(conversation.otherUserId)
+                ).length === 0 && (
+                        <p className="sidebar-empty">
+                            No private messages
+                        </p>
+                    )}
             </div>
 
             {isLoading && <p>Loading...</p>}

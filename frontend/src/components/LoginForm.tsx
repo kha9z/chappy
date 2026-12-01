@@ -42,7 +42,7 @@ export default function LoginForm() {
                 )}
 
                 <button type="submit" disabled={isLoading}>
-                    {isLoading ? 'Logging in...' : 'Login'}
+                    {isLoading ? 'Logging in...' : 'Connect'}
                 </button>
             </form>
 
