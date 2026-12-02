@@ -6,6 +6,15 @@
     font-family: Tahoma, Arial, sans-serif;
 }
 
+.login-page input {
+    color: black;
+    background-color: #ffffff;
+}
+
+.login-page input::placeholder {
+    color: #777777
+}
+
 .login-art {
     display: flex;
     align-items: center;

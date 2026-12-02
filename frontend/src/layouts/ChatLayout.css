@@ -10,6 +10,7 @@
     --chappy-border: #77778b;
     --chappy-white: #ffffff;
     --chappy-unread: #b88600;
+    --chappy-active: #54ec61;
 }
 
 * {
@@ -348,8 +349,6 @@ textarea {
     cursor: pointer;
 }
 
-/* Keyboard accessibility */
-
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -358,7 +357,12 @@ textarea:focus-visible {
     outline-offset: 2px;
 }
 
-/* Tablet */
+.account-delete-button {
+    background: #a00000;
+    color: white;
+}
+
+
 
 @media (max-width: 850px) {
     .chappy-sidebar {
@@ -435,17 +439,13 @@ textarea:focus-visible {
     }
 }
 
-/* Responsive layout */
-
 @media (max-width: 850px) {
 
-    /* Hide both sidebars */
     .chappy-sidebar,
     .chappy-users {
         display: none;
     }
 
-    /* Let chat use all available space */
     .chappy-workspace {
         padding: 3px;
         gap: 0;
@@ -458,34 +458,65 @@ textarea:focus-visible {
     }
 }
 
-@media (max-width: 420px) {
-    .chappy-titlebar {
-        font-size: 12px;
-    }
+.mobile-navigation {
+    display: none;
+}
 
-    .chappy-toolbar {
+@media (max-width: 850px) {
+    .mobile-navigation {
+        display: flex;
+        flex-shrink: 0;
         gap: 4px;
         padding: 5px;
+        background: var(--chappy-background);
+        border-bottom: 2px solid var(--chappy-border);
     }
 
-    .chappy-toolbar button {
-        padding: 5px 7px;
-        font-size: 11px;
+    .mobile-navigation button {
+        flex: 1;
+        min-height: 36px;
+        background: var(--chappy-panel);
+        color: var(--chappy-text);
+        border: 2px solid;
+        border-color: var(--chappy-white) var(--chappy-border) var(--chappy-border) var(--chappy-white);
+        font-family: Tahoma, Arial, sans-serif;
+        font-size: 12px;
+        cursor: pointer;
     }
 
-    .chat-header {
-        padding: 8px;
+    .mobile-navigation button.active {
+        background: var(--chappy-purple);
+        color: white;
+        border-color: var(--chappy-purple-dark);
     }
 
-    .chat-header h1 {
-        font-size: 14px;
+    .chappy-workspace {
+        gap: 0;
+        padding: 3px;
     }
 
-    .chat-messages {
-        padding: 5px;
+    .chappy-workspace>.chappy-sidebar,
+    .chappy-workspace>.chappy-main,
+    .chappy-workspace>.chappy-users {
+        display: none;
     }
 
-    .chat-input {
-        padding: 5px;
+    .chappy-workspace.mobile-view-chat>.chappy-main,
+    .chappy-workspace.mobile-view-channels>.chappy-sidebar,
+    .chappy-workspace.mobile-view-users>.chappy-users {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
+        
+    .chappy-toolbar button:not(:last-child) {
+       display: none;
+    }
+    
+   .chappy-toolbar button:last-child {
+      display: block;
+      width: 100%;
     }
 }

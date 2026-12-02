@@ -1,0 +1,18 @@
+.user-name {
+    color: #171727;
+    cursor: pointer;
+}
+
+.user-name:hover {
+    color: #4800c8;
+    text-decoration: underline;
+}
+
+.users-list li.selected {
+    background-color: #000080;
+    color: #ffffff;
+}
+
+.users-list li.selected .user-name {
+    color: #ffffff;
+}
