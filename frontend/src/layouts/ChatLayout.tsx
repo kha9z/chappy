@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react'
 import { Outlet, useMatch, useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../stores/authStore'
@@ -14,25 +15,19 @@ import './ChatLayout.css'
 export default function ChatLayout() {
     const navigate = useNavigate()
     const location = useLocation()
-
     const token = useAuthStore(state => state.token)
     const clearAuth = useAuthStore(state => state.clearAuth)
-
     const channelMatch = useMatch('/channels/:channelId')
     const channelId = channelMatch?.params.channelId
-
     const [showCreateChannel, setShowCreateChannel] = useState(false)
     const [refreshKey, setRefreshKey] = useState(0)
-
     const [showSummary, setShowSummary] = useState(false)
     const [summary, setSummary] = useState<string | null>(null)
     const [summaryError, setSummaryError] = useState<string | null>(null)
     const [isSummarizing, setIsSummarizing] = useState(false)
-
     const [showAccountActions, setShowAccountActions] = useState(false)
     const [isDeletingAccount, setIsDeletingAccount] = useState(false)
     const [deleteAccountError, setDeleteAccountError] = useState<string | null>(null)
-
     const [mobileView, setMobileView] = useState<'chat' | 'channels' | 'users'>('channels')
 
     useEffect(() => {
@@ -46,6 +41,27 @@ export default function ChatLayout() {
     function handleDisconnect() {
         clearAuth()
         navigate('/')
+    }
+
+    async function handleDeleteAccount() {
+        if (!token || isDeletingAccount) return
+
+        setIsDeletingAccount(true)
+        setDeleteAccountError(null)
+
+        try {
+            await deleteMyAccount(token)
+            clearAuth()
+            navigate('/')
+        } catch (error) {
+            setDeleteAccountError(
+                error instanceof Error
+                    ? error.message
+                    : 'Could not delete account'
+            )
+        } finally {
+            setIsDeletingAccount(false)
+        }
     }
 
     function handleChannelCreated(channelId: string) {
