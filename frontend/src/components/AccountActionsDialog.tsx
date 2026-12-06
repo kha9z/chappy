@@ -20,24 +20,13 @@ export default function AccountActionsDialog({
 
                 <p>What would you like to do?</p>
 
-                <div className="dialog-actions">
+                <div className="account-main-actions">
                     <button
                         type="button"
                         onClick={onDisconnect}
                         disabled={isDeleting}
                     >
                         Disconnect
-                    </button>
-
-                    <button
-                        type="button"
-                        className="account-delete-button"
-                        onClick={onDisconnectAndDelete}
-                        disabled={isDeleting}
-                    >
-                        {isDeleting
-                            ? 'Deleting Account...'
-                            : 'Disconnect and Delete Account'}
                     </button>
 
                     <button
@@ -49,13 +38,24 @@ export default function AccountActionsDialog({
                     </button>
                 </div>
 
-                <p>
-                    Disconnecting keeps your account. Deleting permanently
-                    removes your account and its associated data.
+                <button
+                    type="button"
+                    className="account-delete-button"
+                    onClick={onDisconnectAndDelete}
+                    disabled={isDeleting}
+                >
+                    {isDeleting ? 'Deleting Account...' : 'Delete Account'}
+                </button>
+
+                <p className="account-warning">
+                    Deleting your account permanently removes your account
+                    and its associated data.
                 </p>
 
                 {error && (
-                    <p role="alert">{error}</p>
+                    <p role="alert" className="account-error">
+                        {error}
+                    </p>
                 )}
             </div>
         </div>

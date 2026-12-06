@@ -1,3 +1,8 @@
+import aiIcon from '../assets/ai.png'
+import createChannelIcon from '../assets/createchannel.png'
+import disconnectIcon from '../assets/disconnect.png'
+import chappyText from '../assets/chappytext.png'
+
 type MobileView = 'chat' | 'channels' | 'users'
 
 type ChatToolbarProps = {
@@ -27,29 +32,39 @@ export default function ChatToolbar({
         <>
             <nav className="chappy-toolbar">
                 <button
+                    className="toolbar-icon-button"
                     type="button"
                     onClick={onDisconnect}
                     disabled={!canDisconnect}
+                    title="Disconnect"
+                    aria-label="Disconnect"
                 >
-                    Disconnect
+                    <img src={disconnectIcon} alt="" />
                 </button>
 
                 <button
+                    className="toolbar-icon-button"
                     type="button"
                     onClick={onCreateChannel}
                     disabled={!canCreateChannel}
+                    title="Create Channel"
+                    aria-label="Create Channel"
                 >
-                    Create Channel
+                    <img src={createChannelIcon} alt="" />
                 </button>
 
                 <button
-                    className="ai-button"
+                    className="toolbar-icon-button ai-button"
                     type="button"
                     onClick={onSummarize}
                     disabled={!canSummarize}
+                    title={isSummarizing ? 'Summarizing...' : 'AI Summary'}
+                    aria-label="AI Summary"
                 >
-                    {isSummarizing ? 'Summarizing...' : 'Summarize'}
+                    <img src={aiIcon} alt="" />
                 </button>
+
+                <img className="toolbar-logo" src={chappyText} alt="Chappy" />
             </nav>
 
             <nav className="mobile-navigation">

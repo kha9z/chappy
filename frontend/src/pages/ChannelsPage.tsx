@@ -1,4 +1,3 @@
-
 import { useAuthStore } from '../stores/authStore'
 
 export default function ChannelsPage() {
@@ -17,7 +16,9 @@ export default function ChannelsPage() {
                 </p>
 
                 <p>
-                    Select a channel from the sidebar to start chatting.
+                    {token
+                        ? 'Select a channel from the sidebar to start chatting.'
+                        : 'You have to log in to be able to chat.'}
                 </p>
             </div>
         </div>

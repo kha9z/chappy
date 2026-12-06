@@ -1,9 +1,8 @@
-
 import { useState, useEffect } from 'react'
-import { Outlet, useMatch, useNavigate, useLocation } from 'react-router-dom'
+import { Outlet, useMatch, useNavigate, useLocation, useMatches } from 'react-router-dom'
 import { useAuthStore } from '../stores/authStore'
-import { generateChannelSummary } from '../services/aiService'
-import { deleteMyAccount } from '../services/userService'
+import { useAccountActions } from '../hooks/useAccountActions'
+import { useChannelSummary } from '../hooks/useChannelSummary'
 import Sidebar from '../components/Sidebar'
 import ChatToolbar from '../components/ChatToolbar'
 import CreateChannelDialog from '../components/CreateChannelDialog'
@@ -15,20 +14,42 @@ import './ChatLayout.css'
 export default function ChatLayout() {
     const navigate = useNavigate()
     const location = useLocation()
+
     const token = useAuthStore(state => state.token)
-    const clearAuth = useAuthStore(state => state.clearAuth)
+
+    const {
+        showAccountActions,
+        isDeletingAccount,
+        deleteAccountError,
+        handleDisconnect,
+        handleToolbarDisconnect,
+        handleCloseAccountActions,
+        handleDeleteAccount
+    } = useAccountActions()
+
     const channelMatch = useMatch('/channels/:channelId')
     const channelId = channelMatch?.params.channelId
+
+    const { summary, summaryError, isSummarizing, handleSummarize } = useChannelSummary(channelId)
+
     const [showCreateChannel, setShowCreateChannel] = useState(false)
     const [refreshKey, setRefreshKey] = useState(0)
     const [showSummary, setShowSummary] = useState(false)
-    const [summary, setSummary] = useState<string | null>(null)
-    const [summaryError, setSummaryError] = useState<string | null>(null)
-    const [isSummarizing, setIsSummarizing] = useState(false)
-    const [showAccountActions, setShowAccountActions] = useState(false)
-    const [isDeletingAccount, setIsDeletingAccount] = useState(false)
-    const [deleteAccountError, setDeleteAccountError] = useState<string | null>(null)
     const [mobileView, setMobileView] = useState<'chat' | 'channels' | 'users'>('channels')
+
+    const matches = useMatches()
+    const activeMatch = matches[matches.length - 1]
+
+    const pageData = activeMatch?.data as {
+        name?: string
+        username?: string
+    } | undefined
+
+    const title = pageData?.name
+        ? `Chappy - ${pageData.name}`
+        : pageData?.username
+            ? `Chappy - Conversation with ${pageData.username}`
+            : 'Chappy'
 
     useEffect(() => {
         if (location.pathname !== '/channels') {
@@ -38,79 +59,32 @@ export default function ChatLayout() {
         }
     }, [location.pathname])
 
-    function handleDisconnect() {
-        clearAuth()
-        navigate('/')
-    }
-
-    async function handleDeleteAccount() {
-        if (!token || isDeletingAccount) return
-
-        setIsDeletingAccount(true)
-        setDeleteAccountError(null)
-
-        try {
-            await deleteMyAccount(token)
-            clearAuth()
-            navigate('/')
-        } catch (error) {
-            setDeleteAccountError(
-                error instanceof Error
-                    ? error.message
-                    : 'Could not delete account'
-            )
-        } finally {
-            setIsDeletingAccount(false)
-        }
-    }
-
     function handleChannelCreated(channelId: string) {
         setShowCreateChannel(false)
         setRefreshKey(previous => previous + 1)
         navigate(`/channels/${channelId}`)
     }
 
-    async function handleSummarize() {
-        if (!channelId || !token || isSummarizing) {
-            return
-        }
-
+    async function handleSummaryClick() {
         setShowSummary(true)
-        setSummary(null)
-        setSummaryError(null)
-        setIsSummarizing(true)
-
-        try {
-            const result = await generateChannelSummary(channelId)
-            setSummary(result)
-        } catch (error) {
-            console.error('Could not generate summary:', error)
-
-            setSummaryError(
-                error instanceof Error
-                    ? error.message
-                    : 'Could not generate summary'
-            )
-        } finally {
-            setIsSummarizing(false)
-        }
+        await handleSummarize()
     }
 
     return (
         <div className="chappy-app">
             <header className="chappy-titlebar">
-                <span>Chappy</span>
+                <span>{title}</span>
             </header>
 
             <ChatToolbar
-                canDisconnect={!!token}
-                canCreateChannel={!!token}
-                canSummarize={!!token && !!channelId && !isSummarizing}
+                canDisconnect={!showAccountActions}
+                canCreateChannel={!!token && !showAccountActions}
+                canSummarize={!!token && !!channelId && !isSummarizing && !showAccountActions}
                 isSummarizing={isSummarizing}
                 mobileView={mobileView}
-                onDisconnect={() => setShowAccountActions(true)}
+                onDisconnect={handleToolbarDisconnect}
                 onCreateChannel={() => setShowCreateChannel(true)}
-                onSummarize={() => void handleSummarize()}
+                onSummarize={() => void handleSummaryClick()}
                 onMobileViewChange={setMobileView}
             />
 
@@ -137,21 +111,18 @@ export default function ChatLayout() {
                     )}
                 </section>
 
-                {showAccountActions && (
-                    <AccountActionsDialog
-                        error={deleteAccountError}
-                        isDeleting={isDeletingAccount}
-                        onClose={() => {
-                            setShowAccountActions(false)
-                            setDeleteAccountError(null)
-                        }}
-                        onDisconnect={handleDisconnect}
-                        onDisconnectAndDelete={() => void handleDeleteAccount()}
-                    />
-                )}
-
                 <UserList />
             </div>
+
+            {showAccountActions && (
+                <AccountActionsDialog
+                    error={deleteAccountError}
+                    isDeleting={isDeletingAccount}
+                    onClose={handleCloseAccountActions}
+                    onDisconnect={handleDisconnect}
+                    onDisconnectAndDelete={() => void handleDeleteAccount()}
+                />
+            )}
         </div>
     )
 }

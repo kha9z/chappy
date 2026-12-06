@@ -1,18 +1,9 @@
 .login-page {
     display: grid;
-    grid-template-columns: 65% 35%;
+    grid-template-columns: 70% 30%;
     min-height: 100vh;
     min-height: 100dvh;
     font-family: Tahoma, Arial, sans-serif;
-}
-
-.login-page input {
-    color: black;
-    background-color: #ffffff;
-}
-
-.login-page input::placeholder {
-    color: #777777
 }
 
 .login-art {
@@ -35,31 +26,25 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 30px;
-    background-color: #c6c6d8;
+    padding: 20px;
+    background-color: #dedeea;
+    min-width: 0;
 }
 
 .login-window {
     width: 100%;
     max-width: 420px;
-    background-color: #d4d0c8;
-    border: 3px outset #ffffff;
-    box-shadow: 5px 5px 0 #65718b;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .window-titlebar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 12px;
-    background: linear-gradient(90deg, #000080, #3977bd);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: bold;
+    display: none;
 }
 
 .window-content {
-    padding: 30px 25px;
+    padding: 20px;
 }
 
 .window-content h1 {
@@ -67,9 +52,35 @@
     margin: 0 0 10px;
 }
 
+.login-heading {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.login-logo {
+    display: block;
+    width: 85%;
+    max-width: 260px;
+    max-height: 150px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+}
+
 .window-content p {
     font-size: 14px;
     line-height: 1.5;
+}
+
+.login-page input {
+    color: #171727;
+    background-color: #ffffff;
+}
+
+.login-page input::placeholder {
+    color: #777777;
 }
 
 .login-form {
@@ -88,7 +99,6 @@
     width: 100%;
     min-width: 0;
     padding: 10px;
-    background: #ffffff;
     border: 2px inset #ffffff;
     font-size: 14px;
 }
@@ -96,14 +106,15 @@
 .login-form button {
     margin-top: 15px;
     padding: 10px;
-    background: #d4d0c8;
-    border: 3px outset #ffffff;
+    background: #4800ff;
+    color: #ffffff;
+    border: 2px outset #ffffff;
     font-weight: bold;
     cursor: pointer;
 }
 
 .login-form button:hover {
-    background: #e5e2da;
+    background: #3510c0;
 }
 
 .login-form button:active {
@@ -129,9 +140,9 @@
 
 .guest-button {
     width: 100%;
-    padding: 6px;
-    background-color: #d4d0c8;
-    border: 3px outset #ffffff;
+    padding: 8px;
+    background-color: #dedeea;
+    border: 2px outset #ffffff;
     font-family: Tahoma, Arial, sans-serif;
     font-weight: bold;
     cursor: pointer;
@@ -156,64 +167,34 @@
 
 @media (max-width: 800px) {
     .login-page {
-        grid-template-columns: 1fr;
-    }
-
-    .login-art {
-        min-height: 180px;
-        max-height: 25vh;
-    }
-
-    .login-art img {
-        min-height: 180px;
-        max-height: 25vh;
-    }
-
-    .login-panel {
-        flex: 1;
-        padding: 24px 16px;
-    }
-}
-
-/* Responsive login page */
-
-@media (max-width: 800px) {
-    .login-page {
         display: flex;
         flex-direction: column;
         min-height: 100dvh;
-        height: auto;
     }
 
-    .login-artwork {
-        min-height: 180px;
-        max-height: 25vh;
-        width: 100%;
+    .login-art {
+        display: none;
     }
 
     .login-panel {
         width: 100%;
         flex: 1;
-        padding: 30px 20px;
+        min-height: 100dvh;
+        padding: 24px 16px;
+    }
+
+    .login-window {
+        max-width: 420px;
     }
 }
 
 @media (max-width: 480px) {
-    .login-artwork {
-        min-height: 120px;
+    .window-content {
+        padding: 24px 18px;
     }
 
-    .login-panel {
-        padding: 24px 16px;
-    }
-
-    .login-panel h1 {
+    .window-content h1 {
         font-size: 22px;
-    }
-
-    .login-form {
-        width: 100%;
-        max-width: 100%;
     }
 
     .login-form input,

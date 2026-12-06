@@ -2,6 +2,7 @@ import { useState } from 'react'
 import LoginForm from '../components/LoginForm'
 import SignUpForm from '../components/SignUpForm'
 import chappyLoginImg from '../assets/chappylogin.png'
+import chappyLogo from '../assets/loginchappy.png'
 import './LoginPage.css'
 
 export default function LoginPage() {
@@ -14,7 +15,7 @@ export default function LoginPage() {
     }
 
     function toggleForm() {
-        setIsSignUp((previous) => !previous)
+        setIsSignUp(previous => !previous)
         setRegistrationSuccess(false)
     }
 
@@ -31,18 +32,20 @@ export default function LoginPage() {
                 <div className="login-window">
                     <div className="window-titlebar">
                         <span>
-                            {isSignUp
-                                ? 'Chappy - Sign Up'
-                                : 'Chappy - Login'}
+                            {isSignUp ? 'Chappy - Sign Up' : 'Chappy - Login'}
                         </span>
                     </div>
 
                     <div className="window-content">
-                        <h1>
-                            {isSignUp
-                                ? 'Create your account'
-                                : 'Welcome to Chappy!'}
+                        <h1 className="login-heading">
+                            {isSignUp ? 'CREATE YOUR ACCOUNT' : 'WELCOME TO'}
                         </h1>
+
+                        <img
+                            className="login-logo"
+                            src={chappyLogo}
+                            alt="Chappy logo"
+                        />
 
                         <p>
                             {isSignUp
@@ -57,9 +60,7 @@ export default function LoginPage() {
                         )}
 
                         {isSignUp ? (
-                            <SignUpForm
-                                onSuccess={handleSignUpSuccess}
-                            />
+                            <SignUpForm onSuccess={handleSignUpSuccess} />
                         ) : (
                             <LoginForm />
                         )}
