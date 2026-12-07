@@ -22,18 +22,22 @@
     min-width: 0;
     height: 32px;
     padding: 5px 8px;
-    background: #ffffff;
-    color: #171727;
+    background: var(--chappy-white);
+    color: var(--chappy-text);
     border: 2px solid;
-    border-color: #77778b #ffffff #ffffff #77778b;
+    border-color: var(--chappy-border) var(--chappy-white) var(--chappy-white) var(--chappy-border);
     border-radius: 0;
-    font-family: Tahoma, Arial, sans-serif;
+    font-family: var(--chappy-font);
     font-size: 13px;
-    outline-offset: 2px;
 }
 
 .message-form input:focus-visible {
-    outline: 1px dotted #4800c8;
+    outline: 1px solid var(--chappy-purple);
+    outline-offset: 2px;
+}
+
+.message-form input::placeholder {
+    color: var(--chappy-muted);
 }
 
 .message-form button {
@@ -41,21 +45,25 @@
     min-width: 75px;
     height: 32px;
     padding: 4px 12px;
-    background: #c6c6d8;
-    color: #171727;
+    background: var(--chappy-background);
+    color: var(--chappy-text);
     border: 2px solid;
-    border-color: #ffffff #77778b #77778b #ffffff;
+    border-color: var(--chappy-white) var(--chappy-border) var(--chappy-border) var(--chappy-white);
     border-radius: 0;
-    font-family: Tahoma, Arial, sans-serif;
+    font-family: var(--chappy-font);
     font-size: 13px;
     cursor: pointer;
 }
 
+.message-form button:hover:not(:disabled) {
+    background: var(--chappy-btn-dialog);
+}
+
 .message-form button:active:not(:disabled) {
-    border-color: #77778b #ffffff #ffffff #77778b;
+    border-color: var(--chappy-border) var(--chappy-white) var(--chappy-white) var(--chappy-border);
 }
 
 .message-form button:disabled {
-    color: #77778b;
+    color: var(--chappy-muted);
     cursor: not-allowed;
 }

@@ -21,9 +21,7 @@ export default function MessageList({ messages }: MessageListProps) {
     function handleScroll() {
         const list = listRef.current
 
-        if (!list) {
-            return
-        }
+        if (!list) return
 
         const distanceFromBottom =
             list.scrollHeight - list.scrollTop - list.clientHeight
@@ -60,10 +58,7 @@ export default function MessageList({ messages }: MessageListProps) {
             <ul>
                 {messages.map(message => (
                     <li key={message.id}>
-                        <strong>{message.username}</strong>
-
                         <time dateTime={message.createdAt}>
-                            {' '}
                             {new Date(message.createdAt).toLocaleTimeString(
                                 undefined,
                                 {
@@ -73,7 +68,11 @@ export default function MessageList({ messages }: MessageListProps) {
                             )}
                         </time>
 
-                        <p>{message.content}</p>
+                        <strong>{message.username}:</strong>
+
+                        <span className="message-content">
+                            {message.content}
+                        </span>
                     </li>
                 ))}
             </ul>

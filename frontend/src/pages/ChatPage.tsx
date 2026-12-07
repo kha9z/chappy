@@ -1,10 +1,10 @@
-
 import { Link, useLoaderData } from 'react-router-dom'
 import type { Channel } from '@chappy/shared'
 import { useAuthStore } from '../stores/authStore'
 import { useMessages } from '../hooks/useMessages'
 import MessageForm from '../components/MessageForm'
 import MessageList from '../components/MessageList'
+import './ChatPage.css'
 
 export default function ChatPage() {
     const channel = useLoaderData() as Channel

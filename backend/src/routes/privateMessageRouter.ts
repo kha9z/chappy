@@ -28,13 +28,16 @@ async function findUserById(userId: string): Promise<User | null> {
     do {
         const result = await db.send(new ScanCommand({
             TableName: tableName,
-            FilterExpression: 'begins_with(PK, :pk) AND SK = :sk AND id = :id',
+            FilterExpression: 'begins_with(PK, :pk) AND SK = :sk AND #id = :id',
+            ExpressionAttributeNames: {
+                '#id': 'id'
+            },
             ExpressionAttributeValues: {
                 ':pk': 'USER#',
                 ':sk': 'PROFILE',
                 ':id': userId
             },
-            ProjectionExpression: 'id, username',
+            ProjectionExpression: '#id, username',
             ExclusiveStartKey: lastEvaluatedKey
         }))
 
@@ -148,7 +151,6 @@ router.get('/', authMiddleware, async (req, res) => {
     }
 })
 
-// Open a private conversation and retrieve its messages
 router.get('/:userId', authMiddleware, async (req, res) => {
     const { userId } = req.params
     const currentUser = res.locals.user as AuthUser
@@ -205,7 +207,6 @@ router.get('/:userId', authMiddleware, async (req, res) => {
     }
 })
 
-// Send a private message
 router.post('/:userId', authMiddleware, async (req, res) => {
     const { userId } = req.params
     const currentUser = res.locals.user as AuthUser

@@ -4,14 +4,16 @@
     left: 50%;
     transform: translate(-50%, -50%);
     width: min(360px, calc(100% - 24px));
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
     box-sizing: border-box;
-    background: #c6c6d8;
+    background: var(--chappy-background);
     border: 2px solid;
-    border-color: #ffffff #555568 #555568 #ffffff;
-    box-shadow: 2px 2px 0 #333344;
+    border-color: var(--chappy-white) var(--chappy-border2) var(--chappy-border2) var(--chappy-white);
+    box-shadow: 2px 2px 0 var(--chappy-text2);
     padding: 3px;
-    color: #171727;
-    font-family: Tahoma, Arial, sans-serif;
+    color: var(--chappy-text);
+    font-family: var(--chappy-font);
     font-size: 13px;
     z-index: 10;
 }
@@ -20,8 +22,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #4800c8;
-    color: #ffffff;
+    background: var(--chappy-purple);
+    color: var(--chappy-white);
     padding: 3px 5px;
     min-height: 23px;
 }
@@ -33,13 +35,16 @@
 }
 
 .dialog-titlebar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 21px;
     height: 20px;
     padding: 0;
-    background: #c6c6d8;
-    color: #111111;
+    background: var(--chappy-background);
+    color: var(--chappy-text2);
     border: 2px solid;
-    border-color: #ffffff #555568 #555568 #ffffff;
+    border-color: var(--chappy-white) var(--chappy-border2) var(--chappy-border2) var(--chappy-white);
     font-size: 16px;
     line-height: 14px;
     cursor: pointer;
@@ -55,18 +60,19 @@
 .create-channel-form>input {
     width: 100%;
     box-sizing: border-box;
-    padding: 5px;
+    padding: 6px;
     border: 2px solid;
-    border-color: #555568 #ffffff #ffffff #555568;
-    background: #ffffff;
-    color: #111111;
+    border-color: var(--chappy-border2) var(--chappy-white) var(--chappy-white) var(--chappy-border2);
+    background: var(--chappy-white);
+    color: var(--chappy-text2);
     font: inherit;
 }
 
 .create-channel-form fieldset {
     display: flex;
+    flex-wrap: wrap;
     gap: 18px;
-    border: 1px solid #77778b;
+    border: 1px solid var(--chappy-border);
     margin: 4px 0;
     padding: 10px;
 }
@@ -83,12 +89,13 @@
 }
 
 .create-channel-form input[type="radio"] {
-    accent-color: #4800c8;
+    accent-color: var(--chappy-purple);
 }
 
 .dialog-actions {
     display: flex;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 8px;
 }
@@ -96,20 +103,29 @@
 .dialog-actions button {
     min-width: 75px;
     padding: 5px 10px;
-    background: #c6c6d8;
-    color: #111111;
+    background: var(--chappy-background);
+    color: var(--chappy-text2);
     border: 2px solid;
-    border-color: #ffffff #555568 #555568 #ffffff;
+    border-color: var(--chappy-white) var(--chappy-border2) var(--chappy-border2) var(--chappy-white);
     font: inherit;
     cursor: pointer;
 }
 
-.dialog-actions button:active,
+.dialog-actions button:hover:not(:disabled) {
+    background: var(--chappy-btn-dialog);
+}
+
+.dialog-actions button:active:not(:disabled),
 .dialog-titlebar button:active {
-    border-color: #555568 #ffffff #ffffff #555568;
+    border-color: var(--chappy-border2) var(--chappy-white) var(--chappy-white) var(--chappy-border2);
 }
 
 .dialog-actions button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+.create-channel-form input:focus-visible {
+    outline: 1px solid var(--chappy-purple);
+    outline-offset: 2px;
 }

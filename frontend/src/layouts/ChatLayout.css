@@ -1,34 +1,3 @@
-:root {
-    --chappy-purple: #4800c8;
-    --chappy-purple-dark: #280075;
-    --chappy-purple-light: #d0c5f0;
-    --chappy-background: #c6c6d8;
-    --chappy-panel: #dedeea;
-    --chappy-chat: #eeeeF5;
-    --chappy-text: #171727;
-    --chappy-muted: #666677;
-    --chappy-border: #77778b;
-    --chappy-white: #ffffff;
-    --chappy-unread: #b88600;
-    --chappy-active: #54ec61;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Tahoma, Arial, sans-serif;
-    color: var(--chappy-text);
-}
-
-button,
-input,
-textarea {
-    font: inherit;
-}
-
 .chappy-app {
     display: flex;
     flex-direction: column;
@@ -38,8 +7,10 @@ textarea {
     overflow: hidden;
     background: var(--chappy-background);
     color: var(--chappy-text);
+    font-family: var(--chappy-font);
     font-size: 13px;
 }
+
 
 .chappy-titlebar {
     display: flex;
@@ -55,328 +26,28 @@ textarea {
     border-bottom: 2px solid var(--chappy-purple-dark);
 }
 
+
 .chappy-toolbar {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    flex-wrap: wrap;
-    gap: 6px;
-    min-height: 52px;
-    padding: 5px 10px;
-    background: var(--chappy-background);
-    border-bottom: 2px solid var(--chappy-border);
-}
-
-.chappy-toolbar button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 34px;
-    padding: 5px 10px;
-    background: var(--chappy-background);
-    color: var(--chappy-text);
-    font-size: 12px;
-    border: 2px solid;
-    border-color: var(--chappy-white) var(--chappy-border) var(--chappy-border) var(--chappy-white);
-    border-radius: 0;
-    cursor: pointer;
-}
-
-.chappy-toolbar button:hover:not(:disabled) {
-    background: #d7d7e8;
-}
-
-.chappy-toolbar button:active:not(:disabled) {
-    border-color: var(--chappy-border) var(--chappy-white) var(--chappy-white) var(--chappy-border);
-}
-
-.chappy-toolbar button:disabled {
-    color: var(--chappy-muted);
-    cursor: not-allowed;
-}
-
-.chappy-workspace {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    min-width: 0;
-    padding: 5px;
-    gap: 5px;
-}
-
-.chappy-sidebar {
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 190px;
-    min-width: 0;
-    padding: 8px;
-    background: var(--chappy-panel);
-    border: 2px solid;
-    border-color: var(--chappy-border) var(--chappy-white) var(--chappy-white) var(--chappy-border);
-    overflow-y: auto;
-}
-
-.sidebar-network {
-    font-weight: bold;
-    padding: 5px 0 10px;
-}
-
-.sidebar-group {
-    margin-bottom: 12px;
-}
-
-.sidebar-group-title {
-    font-weight: bold;
-    margin-bottom: 6px;
-}
-
-.sidebar-group nav {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.sidebar-channel-row {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-}
-
-.sidebar-channel {
-    display: flex;
-    align-items: center;
-    flex: 1;
-    min-width: 0;
-    gap: 6px;
-    padding: 4px 6px 4px 12px;
-    color: var(--chappy-text);
-    text-decoration: none;
-    font-size: 12px;
-    border: 1px solid transparent;
-}
-
-.sidebar-channel span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.sidebar-channel:hover {
-    background: var(--chappy-purple-light);
-}
-
-.sidebar-channel.active {
-    background: var(--chappy-purple);
-    color: var(--chappy-white);
-    border: 1px dotted var(--chappy-white);
-}
-
-.sidebar-channel.active .sidebar-unread {
-    color: #ffe680 !important;
-}
-
-.sidebar-unread {
-    color: var(--chappy-unread) !important;
-    font-weight: bold;
-}
-
-.sidebar-delete-channel {
-    flex-shrink: 0;
-    width: 23px;
-    height: 23px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: var(--chappy-text);
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.sidebar-delete-channel:hover {
-    color: #c00000;
-}
-
-.sidebar-delete-channel:disabled {
-    opacity: 0.5;
-    cursor: wait;
-}
-
-.sidebar-empty {
-    color: var(--chappy-muted);
-    font-size: 12px;
-}
-
-.chappy-main {
     position: relative;
     display: flex;
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-    background: var(--chappy-chat);
-    border: 2px solid;
-    border-color: var(--chappy-border) var(--chappy-white) var(--chappy-white) var(--chappy-border);
-}
-
-.chat-page {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-}
-
-.chat-header {
-    flex-shrink: 0;
-    padding: 10px 12px;
-    background: var(--chappy-panel);
-    border-bottom: 1px solid #9999aa;
-}
-
-.chat-header h1 {
-    margin: 0;
-    font-size: 16px;
-}
-
-.chat-header p {
-    margin: 4px 0 0;
-    font-size: 12px;
-}
-
-.chat-content {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-}
-
-.chat-messages {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    padding: 10px;
-    overflow: hidden;
-}
-
-.chat-input {
-    flex-shrink: 0;
-    padding: 8px;
-    background: var(--chappy-panel);
-    border-top: 2px solid #9999aa;
-}
-
-.channels-page {
-    display: flex;
     align-items: center;
-    justify-content: center;
-    flex: 1;
-    min-height: 0;
-    padding: 20px;
-    overflow-y: auto;
-}
-
-.channels-welcome {
-    text-align: center;
-}
-
-.channels-welcome h1 {
-    font-size: 22px;
-    color: var(--chappy-purple);
-}
-
-.chappy-users {
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 125px;
-    min-width: 0;
-    padding: 8px;
-    background: var(--chappy-panel);
-    border: 2px solid;
-    border-color: var(--chappy-border) var(--chappy-white) var(--chappy-white) var(--chappy-border);
-    overflow-y: auto;
-}
-
-.users-header {
-    font-weight: bold;
-    letter-spacing: 2px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #aaaabc;
-}
-
-.users-content {
-    padding-top: 8px;
-    font-size: 12px;
-}
-
-.users-content p {
-    margin: 0;
-    color: var(--chappy-muted);
-}
-
-.users-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.users-list li {
-    padding: 5px 3px;
-    font-size: 12px;
-    overflow-wrap: anywhere;
-}
-
-.users-list li:hover {
-    background: var(--chappy-purple-light);
-}
-
-.users-list li.selected {
-    background: #000080;
-    color: var(--chappy-white);
-}
-
-.users-list li.selected .user-name {
-    color: var(--chappy-white);
-}
-
-.user-name {
-    color: var(--chappy-text);
-    cursor: pointer;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-    outline: 2px dotted var(--chappy-purple);
-    outline-offset: 2px;
-}
-
-.account-delete-button {
-    background: #a00000;
-    color: white;
-}
-
-/* Picture toolbar */
-
-.chappy-toolbar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
+    flex-shrink: 0;
+    height: 58px;
+    min-height: 58px;
+    padding: 5px 10px;
+    gap: 16px;
+    overflow: hidden;
+    background: var(--chappy-background);
+    border-bottom: 2px solid var(--chappy-border);
 }
 
 .toolbar-icon-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 44px;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 48px;
     padding: 4px;
     background: transparent;
     border: 1px solid transparent;
@@ -384,18 +55,10 @@ textarea:focus-visible {
 }
 
 .toolbar-icon-button img {
-    width: 36px;
-    height: 36px;
+    display: block;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
-}
-
-.toolbar-icon-button:hover:not(:disabled) {
-    background: #dcdceb;
-    border: 1px outset #ffffff;
-}
-
-.toolbar-icon-button:active:not(:disabled) {
-    border-style: inset;
 }
 
 .toolbar-icon-button:disabled {
@@ -403,64 +66,203 @@ textarea:focus-visible {
     cursor: not-allowed;
 }
 
+.chappy-toolbar>.toolbar-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 
-
-@media (max-width: 850px) {
-    .chappy-sidebar {
-        flex-basis: 155px;
-    }
-
-    .chappy-users {
-        flex-basis: 110px;
-    }
+    display: block;
+    width: 180px;
+    height: 42px;
+    object-fit: contain;
 }
 
-.chappy-toolbar .toolbar-icon-button {
+.mobile-navigation {
     display: none;
 }
 
-.chappy-toolbar .ai-button {
+
+.chappy-workspace {
     display: flex;
-    width: 44px;
-    height: 44px;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    gap: 5px;
+    padding: 5px;
+    overflow: hidden;
 }
 
-.chappy-toolbar .ai-button img {
-    width: 34px;
-    height: 34px;
+.chappy-main {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
 }
 
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
 
-@media (max-width: 650px) {
-    .chappy-users {
+.dialog-window {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: var(--chappy-panel);
+    border: 3px outset var(--chappy-white);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.4);
+}
+
+.account-main-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.account-main-actions button {
+    flex: 1;
+    padding: 10px;
+    background: var(--chappy-background);
+    border: 2px outset var(--chappy-white);
+    font-family: var(--chappy-font);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.account-main-actions button:active {
+    border-style: inset;
+}
+
+.account-delete-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    background: var(--chappy-btn-del);
+    color: var(--chappy-white);
+    border: 2px outset #e6a0a0;
+    font-family: var(--chappy-font);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.account-delete-button:hover:not(:disabled) {
+    background: var(--chappy-btn-del2);
+}
+
+.account-delete-button:active {
+    border-style: inset;
+}
+
+.account-delete-button:disabled,
+.account-main-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.account-warning {
+    margin-top: 12px;
+    color: var(--chappy-muted);
+    font-size: 12px;
+}
+
+.account-error {
+    color: var(--chappy-btn-del);
+    font-weight: bold;
+}
+
+@media (max-width: 850px) {
+
+     .chappy-titlebar { 
+        display: none; 
+    }
+
+    .chappy-workspace>.chappy-sidebar,
+    .chappy-workspace>.chappy-main,
+    .chappy-workspace>.chappy-users {
         display: none;
     }
 
-    .chappy-sidebar {
-        flex-basis: 135px;
-        padding: 6px;
+    .chappy-workspace {
+        gap: 0;
+        padding: 3px;
     }
 
-    .chappy-workspace {
-        padding: 3px;
-        gap: 3px;
+    .mobile-navigation {
+        display: flex;
+        flex-shrink: 0;
+        gap: 4px;
+        padding: 5px;
+
+        background: var(--chappy-background);
+        border-bottom: 2px solid var(--chappy-border);
+    }
+
+    .mobile-navigation button {
+        flex: 1;
+        min-height: 36px;
+        background: var(--chappy-panel);
+        color: var(--chappy-text);
+        border: 2px solid;
+        border-color:
+            var(--chappy-white) var(--chappy-border) var(--chappy-border) var(--chappy-white);
+        font-family: var(--chappy-font);
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .mobile-navigation button.active {
+        background: var(--chappy-purple);
+        color: var(--chappy-white);
+        border-color: var(--chappy-purple-dark);
+    }
+
+    .chappy-workspace.mobile-view-chat>.chappy-main,
+    .chappy-workspace.mobile-view-channels>.chappy-sidebar,
+    .chappy-workspace.mobile-view-users>.chappy-users {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
     }
 
     .chappy-toolbar {
-        gap: 4px;
-        padding: 5px;
+        justify-content: space-between;
+        padding: 5px 12px;
     }
 
-    .chappy-toolbar button {
-        padding: 5px 7px;
-        font-size: 11px;
+    .chappy-toolbar .toolbar-icon-button {
+        display: none;
+    }
+
+    .chappy-toolbar .ai-button {
+        display: flex;
+        order: 2;
+    }
+
+    .chappy-toolbar .toolbar-logo {
+        position: static;
+        display: block;
+        order: 1;
+        width: 140px;
+        height: 38px;
+        transform: none;
     }
 }
 
 @media (max-width: 420px) {
-    .chappy-titlebar {
-        font-size: 12px;
-    }
+
 
     .chappy-sidebar {
         flex-basis: 112px;
@@ -492,225 +294,4 @@ textarea:focus-visible {
     .chat-input {
         padding: 5px;
     }
-}
-
-@media (max-width: 850px) {
-
-    .chappy-sidebar,
-    .chappy-users {
-        display: none;
-    }
-
-    .chappy-workspace {
-        padding: 3px;
-        gap: 0;
-    }
-
-    .chappy-main {
-        flex: 1;
-        width: 100%;
-        min-width: 0;
-    }
-}
-
-.mobile-navigation {
-    display: none;
-}
-
-@media (max-width: 850px) {
-    .mobile-navigation {
-        display: flex;
-        flex-shrink: 0;
-        gap: 4px;
-        padding: 5px;
-        background: var(--chappy-background);
-        border-bottom: 2px solid var(--chappy-border);
-    }
-
-    .mobile-navigation button {
-        flex: 1;
-        min-height: 36px;
-        background: var(--chappy-panel);
-        color: var(--chappy-text);
-        border: 2px solid;
-        border-color: var(--chappy-white) var(--chappy-border) var(--chappy-border) var(--chappy-white);
-        font-family: Tahoma, Arial, sans-serif;
-        font-size: 12px;
-        cursor: pointer;
-    }
-
-    .mobile-navigation button.active {
-        background: var(--chappy-purple);
-        color: white;
-        border-color: var(--chappy-purple-dark);
-    }
-
-    .chappy-workspace {
-        gap: 0;
-        padding: 3px;
-    }
-
-    .chappy-workspace>.chappy-sidebar,
-    .chappy-workspace>.chappy-main,
-    .chappy-workspace>.chappy-users {
-        display: none;
-    }
-
-    .chappy-workspace.mobile-view-chat>.chappy-main,
-    .chappy-workspace.mobile-view-channels>.chappy-sidebar,
-    .chappy-workspace.mobile-view-users>.chappy-users {
-        display: flex;
-        flex: 1;
-        width: 100%;
-        min-width: 0;
-    }
-
-        
-    .chappy-toolbar button:not(:last-child) {
-       display: none;
-    }
-    
-   .chappy-toolbar button:last-child {
-      display: block;
-      width: 100%;
-    }
-
-        .toolbar-logo {
-            display: none;
-        }
-}
-
-
-.chappy-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    min-height: 58px;
-    padding: 5px 10px;
-}
-
-.chappy-toolbar .toolbar-icon-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 48px;
-    padding: 3px;
-    background: transparent;
-    border: 1px outset #ffffff;
-    cursor: pointer;
-}
-
-.chappy-toolbar .toolbar-icon-button img {
-    display: block;
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-}
-
-.chappy-toolbar .toolbar-icon-button:hover:not(:disabled) {
-    background: #dcdceb;
-}
-
-.chappy-toolbar .toolbar-icon-button:active:not(:disabled) {
-    border-style: inset;
-}
-
-
-.dialog-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.55);
-}
-
-.dialog-window {
-    position: relative;
-    width: 100%;
-    max-width: 400px;
-    max-height: 90vh;
-    overflow-y: auto;
-
-    padding: 20px;
-    background: #dedeea;
-    border: 3px outset #ffffff;
-    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.4);
-}
-
-.account-main-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.account-main-actions button {
-    flex: 1;
-    padding: 10px;
-    background: #d4d0c8;
-    border: 2px outset #ffffff;
-    font-family: Tahoma, Arial, sans-serif;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.account-main-actions button:active {
-    border-style: inset;
-}
-
-.account-delete-button {
-    width: 100%;
-    margin-top: 12px;
-    padding: 11px;
-    background: #a00000;
-    color: #ffffff;
-    border: 2px outset #e6a0a0;
-    font-family: Tahoma, Arial, sans-serif;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.account-delete-button:hover:not(:disabled) {
-    background: #c00000;
-}
-
-.account-delete-button:active {
-    border-style: inset;
-}
-
-.account-delete-button:disabled,
-.account-main-actions button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.account-warning {
-    font-size: 12px;
-    color: #666666;
-    margin-top: 12px;
-}
-
-.account-error {
-    color: #a00000;
-    font-weight: bold;
-}
-
-.chappy-toolbar {
-    position: relative;
-}
-
-.toolbar-logo {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    height: 38px;
-    width: auto;
-    object-fit: contain;
-    pointer-events: none;
 }

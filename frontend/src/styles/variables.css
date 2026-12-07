@@ -1,0 +1,34 @@
+:root {
+    --chappy-purple: #4800c8;
+    --chappy-purple-dark: #280075;
+    --chappy-purple-light: #d0c5f0;
+    --chappy-blue: #000080;
+    
+    --chappy-background: #c6c6d8;
+    --chappy-panel: #dedeea;
+    --chappy-chat: #eeeeF5;
+    --chappy-scrollbar: #9999aa;
+    --chappy-scrollbar2: #eeeeF5;
+    
+    --chappy-btn-hover: #e5e2da;
+    --chappy-btn-dialog: #d7d7e8;
+    --chappy-btn-del: #b00020;
+    --chappy-btn-del2: #800018;
+
+    --chappy-text: #171727;
+    --chappy-text2: #111111;
+    --chappy-muted: #666677;
+    --chappy-white: #ffffff;
+
+    --chappy-border: #77778b;
+    --chappy-border2: #555568;
+    --chappy-border3: #e1e1e9;
+    --chappy-border4: #888899;
+    --chappy-border5: #404040;
+
+    --chappy-unread: #b88600;
+    --chappy-active: #54ec61;
+
+    --chappy-font: Tahoma, Arial, sans-serif;
+    --chappy-font-mono: Consolas, monospace;
+}
